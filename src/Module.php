@@ -1,6 +1,7 @@
 <?php
 namespace TLDers\HostingCompare;
 
+use TLDers\Core\Features;
 use TLDers\Core\Module as Base;
 use TLDers\Hosting\Provider;
 use WP_Error;
@@ -19,7 +20,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.1.0';
+		return '0.2.0';
 	}
 
 	public function description(): string {
@@ -32,6 +33,23 @@ final class Module extends Base {
 
 	protected function menu_title(): string {
 		return __( 'Comparison', 'tlders-hosting-comparison' );
+	}
+
+	public function free_features(): array {
+		return array(
+			__( 'Comparison tables with the best value in each row highlighted', 'tlders-hosting-comparison' ),
+			__( 'Interactive picker with shareable links', 'tlders-hosting-comparison' ),
+			__( '"X vs Y" pages with an automatic verdict', 'tlders-hosting-comparison' ),
+			__( 'Choice of rows, mobile layout, shortcodes and blocks', 'tlders-hosting-comparison' ),
+		);
+	}
+
+	public function pro_features(): array {
+		return array(
+			'hostcompare.pages' => array( 'label' => __( 'Generated "X vs Y" pages', 'tlders-hosting-comparison' ), 'description' => __( 'Create a comparison page for every pair of chosen providers in one step, with SEO titles, and keep them up to date.', 'tlders-hosting-comparison' ) ),
+			'hostcompare.rows' => array( 'label' => __( 'Custom comparison rows', 'tlders-hosting-comparison' ), 'description' => __( 'Define your own rows (yes/no, number or text); each one becomes a field on every hosting provider.', 'tlders-hosting-comparison' ) ),
+			'hostcompare.report' => array( 'label' => __( 'Comparison report', 'tlders-hosting-comparison' ), 'description' => __( 'Which providers and pairs visitors compare most with the interactive picker.', 'tlders-hosting-comparison' ) ),
+		);
 	}
 
 	public function settings_fields(): array {
@@ -137,6 +155,18 @@ final class Module extends Base {
 		if ( count( $providers ) < 2 ) {
 			return new WP_Error( 'tlders_cmp_two', __( 'Choose at least two hosts to compare them side by side.', 'tlders-hosting-comparison' ), array( 'status' => 400 ) );
 		}
+		/** A visitor compared these providers with the interactive tool (TLDers Pro counts them). */
+		do_action( 'tlders_compare_used', array_column( $providers, 'slug' ) );
 		return array( 'html' => $this->table( $providers ), 'hosts' => array_column( $providers, 'slug' ) );
+	}
+
+	protected function render_settings_extra(): void {
+		/** TLDers Pro adds its tools for this plugin here. */
+		do_action( 'tlders_compare_settings_extra', $this );
+		foreach ( array_keys( $this->pro_features() ) as $id ) {
+			if ( ! Features::can_use( $id ) ) {
+				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+			}
+		}
 	}
 }

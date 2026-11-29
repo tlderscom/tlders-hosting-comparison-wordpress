@@ -3,7 +3,7 @@
 Compare hosting providers side by side in WordPress: comparison tables that highlight the best value in each row, an interactive picker with shareable links, and "X vs Y" head-to-heads with an automatic verdict.
 
 **Requires:**
-- [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.2.0 or newer**
+- [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**
 - [TLDers Hosting Affiliates](https://github.com/tlderscom/tlders-hosting-affiliates-wordpress), whose providers are compared
 
 **Requirements:** WordPress 6.5+, PHP 8.0+.
@@ -22,6 +22,18 @@ Compare hosting providers side by side in WordPress: comparison tables that high
 | `[tlders_compare hosts="a,b" rows="price_from,price_renewal,money_back_days"]` | Only these rows |
 | `[tlders_compare_tool]` | The interactive picker (`hosts="a,b"` preselects, `slots="4"`) |
 | `[tlders_versus a="bluehost" b="hostinger"]` | Head-to-head with a verdict |
+
+## Free and Pro
+Everything above is free and complete. [TLDers Pro](https://tlders.com/) adds:
+- **Generated "X vs Y" pages:** pick providers and get a draft or published head-to-head page for every pair, without duplicates.
+- **Custom comparison rows:** define your own yes/no, number or text rows; each becomes a field on every provider.
+- **Comparison report:** the providers and pairs visitors compare most in the picker.
+
+**Hooks** (version 0.2.0):
+- `tlders_compare_used` runs with the providers compared in the picker.
+
+## Your data
+Deleting the plugin keeps its settings unless **Delete a TLDers plugin's data when the plugin is deleted** is ticked on the TLDers dashboard. See `uninstall.php`.
 
 ## Install
 Copy this folder to `wp-content/plugins/tlders-hosting-comparison/` (the folder must be named `tlders-hosting-comparison`), or zip it and upload it in **Plugins → Add New → Upload**. Then activate it.
