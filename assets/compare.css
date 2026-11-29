@@ -1,0 +1,20 @@
+/* TLDers Hosting Comparison. Uses --tlders-* variables from TLDers Core. */
+.tlders-cmp-wrap, .tlders-cmp-tool { min-width: 0; max-width: 100%; }
+.tlders-cmp__scroll { overflow-x: auto; max-width: 100%; position: relative; }
+.tlders-cmp { min-width: calc(9rem + var(--tlders-cmp-cols, 3) * 9rem); table-layout: fixed; }
+.tlders-cmp th, .tlders-cmp td { width: auto; text-align: center; vertical-align: middle; }
+.tlders-cmp tbody th { text-align: left; width: 9rem; font-weight: 600; position: sticky; left: 0; background: var(--tlders-sticky-bg, Canvas); z-index: 1; }
+.tlders-cmp thead th { font-size: 1.05em; }
+.tlders-cmp thead th a { text-decoration: none; }
+.tlders-cmp__logo { display: block; margin: 0 auto .35rem; max-height: 2.5rem; max-width: 7rem; object-fit: contain; }
+.tlders-cmp td.is-best { background: rgba(21,128,61,.08); }
+.tlders-cmp__best { display: inline-block; font-size: .7em; font-weight: 700; padding: .05em .5em; border-radius: 999px; background: var(--tlders-ok); color: #fff; vertical-align: middle; }
+.tlders-cmp__cta td { border-bottom: 0; }
+.tlders-cmp__cta .tlders-btn { display: inline-block; text-decoration: none; font-size: .9em; padding: .5em .9em; }
+.tlders-yes { color: var(--tlders-ok); font-weight: 700; }
+.tlders-no { color: var(--tlders-muted); }
+.tlders-cmp-tool__form { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.tlders-cmp-tool__form select { flex: 1 1 11rem; min-width: 0; padding: .55em .7em; font: inherit; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); }
+.tlders-cmp-tool__hint { color: var(--tlders-muted); }
+.tlders-versus__verdict { margin: 0 0 1rem; padding-left: 1.2rem; }
+.tlders-versus__verdict li { margin: .2rem 0; }
