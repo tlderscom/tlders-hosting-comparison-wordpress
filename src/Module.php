@@ -20,7 +20,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.0';
+		return '0.2.1';
 	}
 
 	public function description(): string {
@@ -57,6 +57,7 @@ final class Module extends Base {
 			'rows'      => array( 'type' => 'multicheck', 'label' => __( 'Rows to show', 'tlders-hosting-comparison' ), 'default' => array( 'rating', 'price_from', 'price_renewal', 'money_back_days', 'uptime_guarantee', 'storage', 'free_domain', 'free_ssl', 'free_migration', 'support', 'data_centers' ), 'options' => array_map( static fn( $r ) => $r[0], Comparison::rows() ) ),
 			'highlight' => array( 'type' => 'checkbox', 'label' => __( 'Highlight the best value', 'tlders-hosting-comparison' ), 'default' => true, 'description' => __( 'Marks the lowest price, longest guarantee, highest rating… in each row.', 'tlders-hosting-comparison' ) ),
 			'max'       => array( 'type' => 'number', 'label' => __( 'Providers per comparison', 'tlders-hosting-comparison' ), 'default' => 4, 'min' => 2 ),
+			/* translators: %s: provider name */
 			'cta_text'  => array( 'type' => 'text', 'label' => __( 'Button text', 'tlders-hosting-comparison' ), 'default' => __( 'Visit %s', 'tlders-hosting-comparison' ), 'description' => __( '%s is replaced with the provider name.', 'tlders-hosting-comparison' ) ),
 			'rate_limit' => array( 'type' => 'number', 'label' => __( 'Tool requests per visitor per minute', 'tlders-hosting-comparison' ), 'default' => 30, 'min' => 1 ),
 		);

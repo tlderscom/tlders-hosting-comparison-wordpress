@@ -148,6 +148,7 @@ final class Comparison {
 	public static function verdict( array $a, array $b ): array {
 		$lines = array();
 		$same  = $a['currency'] === $b['currency'] && $a['billing'] === $b['billing'];
+		/* translators: 1: host, 2: price difference */
 		foreach ( array( 'price_from' => __( '%1$s is cheaper to start, by %2$s.', 'tlders-hosting-comparison' ), 'price_renewal' => __( '%1$s renews for less, by %2$s.', 'tlders-hosting-comparison' ) ) as $key => $text ) {
 			if ( $same && '' !== $a[ $key ] && '' !== $b[ $key ] && (float) $a[ $key ] !== (float) $b[ $key ] ) {
 				$cheap   = (float) $a[ $key ] < (float) $b[ $key ] ? $a : $b;
@@ -165,6 +166,7 @@ final class Comparison {
 			/* translators: 1: host, 2: rating */
 			$lines[] = sprintf( __( '%1$s scores higher in our rating (%2$s/5).', 'tlders-hosting-comparison' ), $top['name'], number_format_i18n( (float) $top['rating'], 1 ) );
 		}
+		/* translators: %s: host */
 		foreach ( array( 'free_domain' => __( 'Only %s includes a free domain.', 'tlders-hosting-comparison' ), 'free_migration' => __( 'Only %s includes free migration.', 'tlders-hosting-comparison' ) ) as $key => $text ) {
 			if ( (bool) $a[ $key ] !== (bool) $b[ $key ] ) {
 				$lines[] = sprintf( $text, $a[ $key ] ? $a['name'] : $b['name'] );

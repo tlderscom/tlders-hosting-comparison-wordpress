@@ -2,14 +2,14 @@
 Contributors: tlders
 Tags: hosting comparison, comparison table, web hosting, versus, affiliate
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: tlders-core
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Compare hosting providers side by side: tables that highlight the best value in each row, an interactive picker with shareable links, and "X vs Y" head-to-heads with an automatic verdict.
+Compare hosting providers side by side with best-value highlights, an interactive picker and "X vs Y" pages with a verdict.
 
 == Description ==
 
@@ -35,6 +35,9 @@ Deleting the plugin keeps its settings unless you tick **Delete a TLDers plugin'
 This plugin does not contact any external service.
 
 == Changelog ==
+
+= 0.2.1 =
+* Tested with WordPress 7.1. Code fixes found by Plugin Check.
 
 = 0.2.0 =
 * Free vs Pro: Pro feature declarations and hooks for TLDers Pro.
