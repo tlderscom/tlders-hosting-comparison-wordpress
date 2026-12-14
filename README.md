@@ -3,7 +3,7 @@
 Compare hosting providers side by side in WordPress: comparison tables that highlight the best value in each row, an interactive picker with shareable links, and "X vs Y" head-to-heads with an automatic verdict.
 
 **Requires:**
-- [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**
+- [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**
 - [TLDers Hosting Affiliates](https://github.com/tlderscom/tlders-hosting-affiliates-wordpress), whose providers are compared
 
 **Requirements:** WordPress 6.5+, PHP 8.0+.

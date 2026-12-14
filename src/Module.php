@@ -20,7 +20,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.1';
+		return '0.2.2';
 	}
 
 	public function description(): string {
@@ -99,17 +99,17 @@ final class Module extends Base {
 		$atts      = shortcode_atts( array( 'hosts' => '', 'ids' => '', 'rows' => '' ), $atts, 'tlders_compare' );
 		$providers = $this->providers( $atts['hosts'] ?: $atts['ids'] );
 		if ( count( $providers ) < 2 ) {
-			return current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'Add at least two published providers, e.g. [tlders_compare hosts="bluehost,hostinger"].', 'tlders-hosting-comparison' ) . '</p>' : '';
+			return self::kses( current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'Add at least two published providers, e.g. [tlders_compare hosts="bluehost,hostinger"].', 'tlders-hosting-comparison' ) . '</p>' : '' );
 		}
 		$this->enqueue_assets();
-		return '<div class="tlders-tool tlders-cmp-wrap">' . $this->table( $providers, $atts['rows'] ) . '</div>';
+		return self::kses( '<div class="tlders-tool tlders-cmp-wrap">' . $this->table( $providers, $atts['rows'] ) . '</div>' );
 	}
 
 	public function shortcode_versus( $atts ): string {
 		$atts      = shortcode_atts( array( 'a' => '', 'b' => '', 'rows' => '' ), $atts, 'tlders_versus' );
 		$providers = $this->providers( $atts['a'] . ',' . $atts['b'] );
 		if ( 2 !== count( $providers ) ) {
-			return current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'Use two published providers, e.g. [tlders_versus a="bluehost" b="hostinger"].', 'tlders-hosting-comparison' ) . '</p>' : '';
+			return self::kses( current_user_can( 'edit_posts' ) ? '<p>' . esc_html__( 'Use two published providers, e.g. [tlders_versus a="bluehost" b="hostinger"].', 'tlders-hosting-comparison' ) . '</p>' : '' );
 		}
 		$this->enqueue_assets();
 		$lines = Comparison::verdict( $providers[0], $providers[1] );
@@ -118,7 +118,7 @@ final class Module extends Base {
 		if ( $lines ) {
 			$html .= '<ul class="tlders-versus__verdict"><li>' . implode( '</li><li>', array_map( 'esc_html', $lines ) ) . '</li></ul>';
 		}
-		return $html . $this->table( $providers, $atts['rows'] ) . '</div>';
+		return self::kses( $html . $this->table( $providers, $atts['rows'] ) . '</div>' );
 	}
 
 	public function shortcode_tool( $atts ): string {
@@ -148,7 +148,7 @@ final class Module extends Base {
 		} else {
 			$html .= '<p class="tlders-cmp-tool__hint">' . esc_html__( 'Choose at least two hosts to compare them side by side.', 'tlders-hosting-comparison' ) . '</p>';
 		}
-		return $html . '</div></div>';
+		return self::kses( $html . '</div></div>' );
 	}
 
 	public function rest_compare( WP_REST_Request $request ) {
@@ -166,7 +166,7 @@ final class Module extends Base {
 		do_action( 'tlders_compare_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 	}
